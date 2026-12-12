@@ -1,0 +1,51 @@
+[package]
+name = "eliterama-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["ELITERAMA Development Team"]
+description = "Core backend server for ELITERAMA platform - High-performance academic excellence platform"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+
+[workspace]
+members = ["wasm"]
+
+[dependencies]
+# Web framework
+actix-web = "4"
+actix-cors = "0.7"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Database
+sqlx = { version = "0.7", features = ["postgres", "runtime-tokio-native-tls", "macros", "chrono", "json", "uuid"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Configuration
+dotenv = "0.15"
+
+# Authentication and security
+jsonwebtoken = "9.2"
+bcrypt = "0.15"
+lettre = { version = "0.11", features = ["smtp-transport", "builder", "tokio1", "tokio1-native-tls"] }
+reqwest = { version = "0.11", features = ["json", "native-tls"] }
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+sha2 = "0.10"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+log = "0.4"
+env_logger = "0.11"
+thiserror = "1.0"
+
+[dev-dependencies]
+actix-test = "0.1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
